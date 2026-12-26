@@ -45,16 +45,17 @@ jobs:
           package com.majid.racing;
           import android.app.Activity;
           import android.os.Bundle;
+          import android.webkit.WebSettings;
           import android.webkit.WebView;
           public class MainActivity extends Activity {
             private WebView web;
             @Override protected void onCreate(Bundle b) {
               super.onCreate(b);
               web = new WebView(this);
-              web.getSettings().
-          (true);
-              web.getSettings().setDomStorageEnabled(true);
-              web.getSettings().setMediaPlaybackRequiresUserGesture(false);
+              WebSettings s = web.getSettings();
+              s.setJavaScriptEnabled(true);
+              s.setDomStorageEnabled(true);
+              s.setMediaPlaybackRequiresUserGesture(false);
               setContentView(web);
               web.loadUrl("file:///android_asset/index.html");
             }
@@ -62,12 +63,8 @@ jobs:
               super.onWindowFocusChanged(f);
               if (f) web.setSystemUiVisibility(5894);
             }
-            @Override protected void onPause() { super.onPause(); web.onPause(); }
-            @Override protected void onResume() { super.onResume(); web.onResume(); }
           }
           X
       - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with: {name: RealDriveRacing3D-APK, path: app/build/outputs/apk/debug/app-debug.apk}
-
-  
